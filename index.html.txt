@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>درع</title>
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="https://i.postimg.cc/XqPWG6s9/e7331adf-5b04-5343-1dbd-62dad9ff78fc.jpg">
+<style>
+html, body{
+  direction: rtl !important;
+  text-align: right !important;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+:root{--gold:#d4af37;--bg:#000000;--text:#ffffff;--card:#151515}
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}
+body.light{background:#f5f5f5!important;--card:#ffffff;--text:#111111}
+body.light .card{background:#fff!important;color:#111!important}
+body.light input,body.light textarea,body.light select{background:#fff!important;color:#111!important;border-color:#ddd!important}
+body.light .bottom{background:#fff!important}
+body.light .logo{color:#111!important}
+body.light .infoBox{background:#fff!important;color:#111!important}
+body.light .goldBox{background:#fff8e1!important;color:#111!important}
+body.light .afterSubBox{background:#e8f5e9!important;color:#111!important}
+body.light .couponBox{background:#e8f5e9!important;color:#111!important}
+.hidden{display:none!important}
+button{cursor:pointer;border:none;font-weight:bold}
+input,textarea,select{width:100%;padding:13px;border-radius:14px;border:1px solid #333;background:#1a1a1a;color:var(--text);margin:7px 0;outline:none;font-size:15px}
+input:focus{border-color:var(--gold)}
+.main{background:var(--gold);color:#000;padding:14px;border-radius:16px;width:100%;font-size:17px}
+.sec{background:transparent;color:var(--gold);padding:12px;border-radius:16px;width:100%;margin-top:8px;border:1.5px solid var(--gold)}
+.delBtn{background:#ff4444;color:#fff;padding:6px 12px;border-radius:10px;font-size:12px;margin-top:6px}
+.top{padding:14px;text-align:center}
+.logo{font-size:56px;font-weight:900;margin:0;text-align:center;width:100%;display:block;color:var(--text)}
+.shieldTop{font-size:62px;text-align:center;line-height:1;margin-top:10px}
+.shieldTop img{width:90px;height:90px;object-fit:contain;border-radius:14px}
+.sub{color:var(--gold);font-size:14px;margin:6px 0;text-align:center}
+.card{background:var(--card);border:1px solid #2a2a2a;border-radius:18px;padding:16px;margin:12px;color:var(--text)}
+.goldBox{background:#2a2305;border:1px solid var(--gold);border-radius:14px;padding:12px;font-size:14px;line-height:1.9;color:#fff}
+.vipCard{background:linear-gradient(135deg,#2a2305,#1a1500,#000);border:2px solid var(--gold);border-radius:18px;padding:16px;margin:12px;position:relative;overflow:hidden}
+.vipCard:before{content:"👑";position:absolute;top:8px;left:10px;font-size:32px}
+.tabs{display:flex;gap:8px;margin:12px}
+.tabs button{flex:1;background:#222;color:#fff;padding:10px;border-radius:12px}
+.tabs button.active{background:var(--gold);color:#000}
+.center{text-align:center}
+.small{font-size:12px;color:#aaa;line-height:1.8}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #333;display:flex;z-index:99}
+.bottom button{flex:1;background:none;color:#aaa;padding:10px 0;font-size:13px}
+.bottom button.active{color:var(--gold)}
+.page{padding-bottom:180px;max-width:480px;margin:auto}
+.kulluna{background:#1a0505;border:1px solid #ff4444;border-radius:14px;padding:12px;margin:12px 0;text-align:center;line-height:1.8;color:#fff}
+.kulluna b{color:#ff6666}
+.splash{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000}
+.loginLogo{width:110px;height:110px;margin:18px auto 0;border:1.5px solid var(--gold);border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:60px;background:#0a0a0a;overflow:hidden;color:#fff}
+.loginLogo img{width:100%;height:100%;object-fit:cover}
+.warnBox{background:#2a2305;border:1px solid var(--gold);border-radius:14px;padding:12px;margin:12px;font-size:13px;line-height:1.9;text-align:center;color:#fff}
+.warnBox b{color:#ffcc00}
+.infoBox{background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:14px;margin:12px;line-height:2;font-size:14px;text-align:center;color:var(--text)}
+.passWrap{position:relative}
+.eye{position:absolute;left:10px;top:50%;transform:translateY(-50%);background:var(--gold);border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;color:#000;z-index:5}
+.linkBtn{background:none;color:var(--gold);text-decoration:underline;font-size:14px;padding:8px;width:100%}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #222;gap:8px}
+.result{font-size:14px;min-height:20px;text-align:center}
+.adminCard{background:#1c1a08;border:1px solid var(--gold)}
+.switch{width:50px;height:26px;background:#333;border-radius:20px;position:relative;display:inline-block;flex-shrink:0}
+.switch.on{background:var(--gold)}
+.switch span{position:absolute;top:3px;right:3px;width:20px;height:20px;background:#fff;border-radius:50%}
+.planBadge{background:var(--gold);color:#000;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:900;display:inline-block;margin:4px 0}
+.vipBadge{background:var(--gold);color:#000;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:900}
+.crownBadge{background:linear-gradient(135deg,#FFD700,#B8860B);color:#000;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:900;display:inline-block}
+.feat{line-height:2.1;font-size:14px}
+.feat span{color:var(--gold)}
+.autoBox{background:#0a1a0a;border:1px solid #2ecc71;border-radius:14px;padding:12px;margin:12px;font-size:13px;line-height:2;text-align:center;color:#fff}
+.couponBox{background:#0a1a0a;border:1px dashed #2ecc71;border-radius:12px;padding:10px;margin:8px 0;text-align:center;color:#fff}
+.afterSubBox{background:#0a1a0a;border:1px solid #2ecc71;border-radius:14px;padding:12px;margin:12px;font-size:14px;line-height:2;text-align:center;color:#fff}
+#loginBanner{width:100%;max-height:180px;object-fit:cover;border-radius:14px;margin:12px 0;display:block}
+#homeBanner{width:100%;max-height:180px;object-fit:cover;border-radius:14px;margin:12px;display:block}
+.choiceBtn{width:100%;padding:16px;border-radius:16px;margin:8px 0;font-size:17px}
+.freeTag{background:#2ecc71;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px}
+.phoneRow{display:flex;gap:8px;direction:ltr}
+.phoneRow select{width:130px;direction:ltr;text-align:center}
+.phoneRow input{direction:ltr;text-align:left}
+.attachBtn{background:#222;color:#fff;border:1px dashed var(--gold);padding:12px;border-radius:14px;width:100%;margin:7px 0}
+.payMethodBtn{flex:1;margin:0!important}
+.payMethodBtn.selected{background:#0a1a0a!important;border-color:#2ecc71!important}
+.priceRow{background:#0a1a0a;border:1px solid #2ecc71;border-radius:12px;padding:10px;margin:8px 0}
+.plan-card{color:#fff !important}
+.plan-card > div, .plan-card > b, .plan-card > span{color:#fff !important}
+.plan-card .plan-detail, .plan-card .plan-detail *{color:#000 !important}
+.plan-detail{background:#fff !important;color:#000 !important}
+.plan-detail div, .plan-detail b, .plan-detail span, .plan-detail p{color:#000 !important}
+.plan-detail .small{color:#555 !important}
+.plan-card.active, .plan-card.selected, .plan-card.open{
+  border:2px solid #d4af37 !important;
+  box-shadow:0 0 15px #d4af37 !important;
+}
+.plan-card.active .plan-detail, .plan-card.selected .plan-detail, .plan-card.open .plan-detail{
+  background:linear-gradient(180deg,#fff8d6,#ffe97a) !important;
+  color:#000 !important;
+}
+.plan-card.active .plan-detail *, .plan-card.selected .plan-detail *{
+  color:#000 !important;
+}
+#myCurrentSubBox{color:#d4af37 !important}
+#myCurrentSubBox h3, #myCurrentSubBox b, #myCurrentSubBox p{
+  color:#d4af37 !important;
+}
+#myCurrentSubBox div{color:#d4af37 !important}
+#myCurrentSubBox .small, #myCurrentSubBox span{color:#ffd700 !important}
+#myPlan, #profileBadge, #welcomeBadge{
+  color:#d4af37 !important;
+  font-weight:bold !important;
+}
+.gold-text, .vip-text{color:#d4af37 !important}
+#pageProfile .card, #pageHome .card, #pageSuspicion .card, #pageSub .card{
+  text-align:center !important;
+}
+#pageProfile .card p, #pageHome .card p, #pageSuspicion .card p{
+  text-align:center !important;
+}
+#pageProfile .card input, #pageProfile .card textarea{
+  text-align:center !important;
+}
+#searchNum, #repNum{
+  text-align:center !important;
+}
+.page{padding-bottom:90px;max-width:480px;margin:auto}
+#app{padding-bottom:0;}
+#pageProfile, #pageHome, #pageSuspicion, #pageSub{
+  padding-bottom:100px;
+}
+.admin-review-badge{background:#1a1a1a;border:1px solid #d4af37;border-radius:12px;padding:10px;margin:8px 0;text-align:center}
+.admin-review-badge b{color:#d4af37}
+.update-banner{position:fixed;bottom:90px;left:12px;right:12px;background:#d4af37;color:#000;padding:12px;border-radius:14px;text-align:center;font-weight:700;display:none;z-index:9999}
+.update-banner button{background:#000;color:#d4af37;border:none;padding:8px 14px;border-radius:10px;margin-top:6px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="splash" class="splash" style="padding:0;background:#000">
+  <img src="https://i.postimg.cc/WpZyTXMp/IMG-5015.png" style="width:100%;height:100%;object-fit:cover">
+</div>
+<div id="choicePage" class="hidden">
+  <div class="page" style="padding-bottom:20px;text-align:center">
+    <div class="shieldTop"><img src="https://i.postimg.cc/XqPWG6s9/e7331adf-5b04-5343-1dbd-62dad9ff78fc.jpg"></div>
+    <h1 class="logo">درع</h1>
+    <p class="sub">توعية وحماية مجتمعية</p>
+    <div class="warnBox"><b>تطبيق درع تطبيق توعوي غير رسمي، لا يمثل أي جهة حكومية، ولا يملك صلاحية حظر أي رقم.</b></div>
+    <div class="card">
+      <h3>مرحباً بك في درع</h3>
+      <p class="small">اختر طريقة الدخول</p>
+      <button class="main choiceBtn" onclick="showUserLogin()">دخول مستخدم</button>
+      <button class="sec choiceBtn" onclick="showAdminLogin()">دخول مشرف</button>
+      <p class="small">دخول المشرف برقم المشرف ورمزه الخاص فقط</p>
+    </div>
+  </div>
+</div>
+<div id="loginPage" class="hidden">
+  <div class="page">
+    <div class="loginLogo"><img src="https://i.postimg.cc/XqPWG6s9/e7331adf-5b04-5343-1dbd-62dad9ff78fc.jpg"></div>
+    <h2 class="center">دخول مستخدم</h2>
+    <div class="card">
+      <label class="small">رقم الجوال:</label>
+      <input id="loginPhone" placeholder="05xxxxxxxx">
+      <label class="small">كلمة المرور:</label>
+      <div class="passWrap">
+        <input id="loginPass" type="password" placeholder="كلمة المرور">
+        <span class="eye" onclick="togglePass('loginPass')">👁️</span>
+      </div>
+      <button class="main" onclick="doLogin()">دخول</button>
+      <button class="sec" onclick="openForgot()">نسيت كلمة المرور؟</button>
+      <p id="loginMsg" class="result"></p>
+      <button class="sec" onclick="showRegister()">إنشاء حساب جديد</button>
+      <button class="sec" onclick="backToChoice()">رجوع</button>
+    </div>
+  </div>
+</div>
+<div id="registerPage" class="hidden">
+  <div class="page">
+    <h2 class="center">إنشاء حساب</h2>
+    <div class="card">
+      <input id="regName" placeholder="الاسم">
+      <input id="regPhone" placeholder="رقم الجوال 05xxxxxxxx">
+      <input id="regEmail" placeholder="الإيميل - اختياري" dir="ltr" style="text-align:left">
+      <div class="passWrap">
+        <input id="regPass" type="password" placeholder="كلمة المرور">
+        <span class="eye" onclick="togglePass('regPass')">👁️</span>
+      </div>
+      <div class="passWrap">
+        <input id="regPass2" type="password" placeholder="تأكيد كلمة المرور">
+        <span class="eye" onclick="togglePass('regPass2')">👁️</span>
+      </div>
+      <input id="regCoupon" placeholder="كوبون صديقك - اختياري">
+      <button class="sec" onclick="checkRegCoupon()">التحقق من الكوبون</button>
+      <p id="regCouponMsg" class="result"></p>
+      <button class="main" onclick="doRegister()">إنشاء الحساب</button>
+      <p id="regMsg" class="result"></p>
+      <button class="sec" onclick="showUserLogin()">عندك حساب؟ سجل دخول</button>
+    </div>
+  </div>
+</div>
+<div id="adminLoginPage" class="hidden">
+  <div class="page">
+    <h2 class="center">دخول مشرف</h2>
+    <div class="card">
+      <input id="adminLoginPhone" placeholder="رقم المشرف">
+      <div class="passWrap">
+        <input id="adminLoginCode" type="password" placeholder="رمز المشرف">
+        <span class="eye" onclick="togglePass('adminLoginCode')">👁️</span>
+      </div>
+      <button class="main" onclick="doAdminLogin()">دخول مشرف</button>
+      <button class="sec" onclick="openForgot()">نسيت كلمة المرور؟</button>
+      <p id="adminLoginMsg" class="result"></p>
+      <button class="sec" onclick="backToChoice()">رجوع</button>
+    </div>
+  </div>
+</div>
+<div id="app" class="hidden">
+  <div id="pageHome">
+    <div class="top"><div class="shieldTop"><img src="https://i.postimg.cc/XqPWG6s9/e7331adf-5b04-5343-1dbd-62dad9ff78fc.jpg"></div><h1 class="logo">درع</h1><p class="sub">توعية وحماية مجتمعية</p></div>
+    <div class="card">
+      <p><b>أهلاً <span id="welcomeName">-</span></b> <span id="welcomeBadge"></span></p>
+      <p class="small" id="homeRole"></p>
+      <p class="small" id="searchLeft"></p>
+      <p class="small">كوبونك: <span id="homeMyCoupon" onclick="onCouponClick()" style="cursor:pointer;text-decoration:underline"></span></p>
+    </div>
+    <div class="card">
+       <h3>🔍 البحث عن رقم</h3>
+      <input id="searchNum" placeholder="اكتب الرقم 05xxxxxxxx">
+      <button class="main" onclick="searchNumber()">بحث</button>
+      <h3>🔍 البحث عن رابط</h3>
+      <input id="searchLink" placeholder="اكتب الرابط xxxxxxxx">
+      <button class="main" onclick="searchLink()">بحث</button>
+      <p id="searchResult" class="result"></p>
+      <p class="small" id="currentNotifView"></p>
+    </div>
+    <div class="card">
+    <div class="card">
+      <h3>📤 انسخ كوبونك وانشره</h3>
+      <button class="sec" onclick="shareToIncreaseDiscount()">انسخ كوبونك</button>
+      <p id="shareMsg" class="result"></p>
+    </div>
+    <div class="card" id="tipsCard"><h3>نصائح درع</h3><div id="tipsList"></div></div>
+  </div>
+  </div>
+  <div id="pageSuspicion" class="hidden">
+    <div class="top"><h2>تنبيه</h2></div>
+    <div class="card">
+      <h3>رفع اشتباه - مجاني <span class="freeTag">مجاني للكل</span></h3>
+      <p class="small">شفت رقم مشبوه؟ ارفع تنبيه مجاناً عشان يحمي غيرك.</p>
+      <label class="small">رقم المبلغ عنه:</label>
+      <div class="phoneRow">
+       <select id="repCountry"><option value="+966">🇸🇦 +966 السعودية</
+option><option value="+971">🇦🇪 +971 الإمارات</
+option><option value="+965">🇰🇼 +965 الكويت</option><option value="+973">🇧🇭 +973 البحرين</option><option value="+974">🇶🇦 +974 قطر</option><option value="+968">🇴🇲 +968 عمان</option><option value="+962">🇯🇴 +962 الأردن</option><option value="+961">🇱🇧 +961 لبنان</option><option value="+20">🇪🇬 +20 مصر</option><option value="+1">🇺🇸 +1 أمريكا</
+option><option value="+44">🇬🇧 +44 بريطانيا</
+option></select>
+        <input id="suspNum" placeholder="الصق الرقم هنا 05xxxxxxxx">
+      </div>
+      <select id="repType"><option>احتيال مالي - حساب بنكي</option><option>انتحال - جهة حكومية</option><option>انتحال - شركة توصيل</option><option>رقم احتيالي</option><option>أخرى</option></select>
+      <textarea id="repText" placeholder="اكتب وش صار معك..."></textarea>
+      <input type="file" id="repAttach" accept="image/*" onchange="previewAttach(event,'repAttachPreview')" style="display:none">
+      <button class="attachBtn" onclick="document.getElementById('repAttach').click()">📎 إرفاق صورة من الاستديو</button>
+      <div id="repAttachPreview" class="center"></div>
+      <label style="display:block;margin:10px 0;font-size:13px"><input type="checkbox" id="repPledge" style="width:auto"> أتعهد أن الاشتباه صحيح، وأنا مسؤول عنه، وأوافق على رفعه.</label>
+      <button class="main" onclick="sendReport()">إرسال  اشتباه - مجاني</button>
+      <p id="repMsg" class="result"></p>
+      <div class="kulluna"><b>للاشتباهات الرسمية</b><br>أرسل رسالة إلى <b>كلنا أمن - 330330</b><br><button class="sec" onclick="kullunaMsg()">إرسال اشتباه لكلنا أمن 330330</button><p id="kullunaMsg" class="result"></p></div>
+    </div>
+    <div class="card" style="border-color:#ff4444">
+      <h3>رفع اشتباه على رابط <span class="freeTag">مجاني للكل</span></h3>
+      <input id="susLinkUrl" placeholder="https://example.com" dir="ltr" style="text-align:left">
+      <select id="susLinkType"><option>رابط احتيالي - يسرق بيانات</option><option>رابط انتحال - بنك / جهة حكومية</option><option>رابط انتحال - شركة توصيل</option><option>رابط متجر وهمي</option><option>رابط يطلب تحويل / كود</option><option>أخرى</option></select>
+      <textarea id="susLinkText" placeholder="اكتب وش صار معك..."></textarea>
+      <label style="display:block;margin:10px 0;font-size:13px"><input type="checkbox" id="linkPledge" style="width:auto"> أتعهد أن الاشتباه صحيح، وأنا مسؤول عنه، وأوافق على رفعه.</label>
+      <button class="main" style="background:#ff4444;color:#fff" onclick="sendLinkReport()">إرسال اشتباه على الرابط - مجاني</button>
+      <p id="susLinkMsg" class="result"></p>
+    </div>
+  </div>
+  <div id="pageSub" class="hidden">
+    <div class="top"><h1 class="logo" style="font-size:40px">درع بلس⭐</h1><p class="sub">حماية ذكية .. وراحة بال أكبر</p><p class="sub">اختر الخطة التي تناسبك</p></div>
+    <div id="subsContainer"></div>
+    <div id="myCurrentSubBox"></div>
+    <div id="priceBox" style="display:none"></div>
+    <div class="card"><b>وعد درع لك:</b><br><span class="small">خصوصيتك خط أحمر. ما نسجّل مكالماتك، ولا نقرأ رسائلك.</span><br><span class="small">المجاني: 3 بحوث يومياً + رفع اشتباه مجاني<br>المشترك: بحث غير محدود + حظر المكالمات المشبوهة + طلب إلغاء اشتباه</span></div>
+  </div>
+  <div id="pageProfile" class="hidden">
+    <div class="top"><h2>ملفي</h2></div>
+    <div class="card">
+      <p><b>الاسم:</b> <span id="profileName">-</span> <span id="profileBadge"></span></p>
+      <p><b>الجوال:</b> <span id="myPhone">-</span></p>
+      <p><b>الإيميل للتوثيق:</b> <span id="myEmail">-</span></p>
+      <input id="emailInput" placeholder="إيميلك للتوثيق" dir="ltr" style="text-align:left">
+      <button class="sec" onclick="saveEmail()">حفظ الإيميل للتوثيق</button>
+      <p id="emailMsg" class="result"></p>
+      <p><b>نوع الدخول:</b> <span id="myRole">مستخدم</span></p>
+      <p><b>الباقة:</b> <span id="myPlan">مجاني - 3 بحوث يومياً</span></p>
+      <p><b>بحوث اليوم:</b> <span id="myCount">0 / 3</span></p>
+      <p><b>كوبونك الخاص:</b> <span id="myCoupon" onclick="onCouponClick()" style="cursor:pointer;text-decoration:underline">لا يوجد - اشترك عشان يجيك كوبونك</span></p>
+      <p class="small" id="myReferralInfo"></p>
+    </div>
+    <div class="card" id="profileNotifCard">
+      <h3>🔔 إشعاراتي</h3>
+      <p class="small" id="autoNotifText2">إذا اتصل عليك رقم عليه اشتباه، يجيك إشعار فوري قبل ما ترد</p>
+      <div id="userInbox"></div>
+      <div id="adminMsgsList"></div>
+    </div>
+     <div class="card" id="profileGoldCard">
+      <h3>👑 الاشتراك بالذهبي - عشان الجوائز</h3>
+      <p class="small">اشترك في الذهبي، وترقّى: ذهبي - بلاتيني - أسطوري، والأسطوري يدخل سحب كل 3 شهور، والفائز هديه رمزيه + شهرين مجاناً.</p>
+      <button class="main" onclick="showMain('pageSub')">اشترك في الذهبي 👑</button>
+      <div id="vipProgressBox" style="background:linear-gradient(135deg,#2a2100,#1a1a1a);border:1.5px solid #ffd700;border-radius:14px;padding:12px;margin-top:10px">
+        <b style="color:#ffd700">👑 مستواك في الذهبي: <span id="vipLevel">ذهبي</span></b><br>
+        <span style="font-size:12px">تقدمك للترقية - كل ما تفاعلت ونشرت ، تقرب أكثر</span>
+        <div style="background:#333;height:10px;border-radius:10px;margin:8px 0"><div id="vipBar" style="background:#ffd700;height:10px;border-radius:10px;width:0%"></div></div>
+        <span style="font-size:12px">ذهبي - بلاتيني - أسطوري • الأسطوري يدخل سحب كل 3 شهور • الفائز هديه رمزيه +شهرين مجاناً</span><br>
+        <span id="vipDrawStatus" style="font-size:12px;color:#ffd700"></span>
+      </div>
+    </div>
+    <div id="profileAfterSub" style="display:none">
+      <div class="card">
+        <div id="myNumsBox" style="background:#1a1a1a;border:1px solid #d4af37;border-radius:12px;padding:12px;margin-top:10px">
+          <b>📱 أرقامي المحمية:</b><br><span class="small" id="myNumsInfo"></span>
+          <div id="myNumsList"></div>
+          <input id="newExtraNum" placeholder="أضف رقم جديد 05xxxxxxxx">
+          <button class="main" onclick="addExtraNum()">+ إضافة رقم</button>
+          <p id="extraNumMsg" class="result"></p>
+        </div>
+        <div id="profileSubBox"></div>
+        <button class="sec" style="border-color:#ff4444;color:#ff6666" onclick="cancelSubscription()">إلغاء الاشتراك</button>
+        <p id="cancelMsg" class="result"></p>
+      </div>
+      <div class="card">
+        <h3>إعداداتي</h3>
+        <div class="row"><span><b>الإضاءة</b></span><div class="switch" id="lightSwitch" onclick="toggleLight()"><span></span></div></div>
+        <div style="display:flex;gap:8px;margin:8px 0"><button class="sec" style="margin:0" onclick="setLight('dark')">داكن</button><button class="sec" style="margin:0" onclick="setLight('light')">فاتح</button></div>
+        <div class="row"><span><b>🔔 الإشعارات</b><br><span class="small" id="notifStatus">مفعّلة</span></span><div class="switch on" id="notifSwitch" onclick="toggleNotif()"><span></span></div></div>
+        <div class="row"><span><b>🚫 حظر المكالمات المشبوهة</b><br><span class="small" id="blockStatus">متوقف - فعّله بعد الاشتراك</span></span><div class="switch" id="blockSwitch" onclick="toggleBlockCalls()"><span></span></div></div>
+        <p class="small">اذا فعلته، أي رقم مشبوه بيتم حظره تلقائياً. تقدر تطفيه بأي وقت.</p>
+        <div class="row"><span><b>📺 عرض حسابي في الرئيسية</b><br><span class="small" id="showHomeStatus">متوقف - اختياري</span><br><span class="small" style="color:#d4af37">بس عند الفوز للذهبي VIP - اختياري مو اجباري</span></span><div class="switch" id="showHomeSwitch" onclick="toggleShowOnHome()"><span></span></div></div>
+        <div id="showHomeOptionsBox" style="display:none"></div>
+        <div id="userChatSection"><hr><h4>مراسلة المشرف</h4><input id="userToAdminMsg" placeholder="اكتب رسالتك للمشرف..."><button class="main" onclick="sendToAdmin()">إرسال رسالة للمشرف</button><p id="userToAdminResult" class="result"></p></div>
+      </div>
+      <div class="card" id="profileUnblockCard">
+        <h3>📝 طلب إلغاء اشتباه عن رقمك / رابطك</h3>
+        <p class="small">هذا الطلب يوصلك انت كمشرف كإشعار، والمستخدم مسؤول عن طلبه بتعهد منه.</p>
+        <input id="unblockNumInput2" placeholder="رقمك 05xxxxxxxx أو رابطك https://...">
+        <textarea id="unblockReasonInput2" placeholder="اكتب ليش تبي نلغي الاشتباه..."></textarea>
+        <label style="display:block;margin:10px 0;font-size:13px"><input type="checkbox" id="unblockPledge" style="width:auto"> أتعهد أن طلبي صحيح، وأنا مسؤول عنه.</label>
+        <button class="main" onclick="submitUnblockRequest2()">إرسال طلب إلغاء الاشتباه</button>
+        <p id="unblockReqMsg2" class="result"></p>
+      </div>
+    </div>
+    <div class="card">
+      <button class="sec" onclick="logout()">تسجيل خروج</button>
+    </div>
+    <div class="card adminCard" id="adminArea" style="display:none">
+      <h3>لوحة المشرف</h3>
+      <div id="adminLock"><p class="small" id="adminWho"></p></div>
+      <div id="adminPanel">
+        <h4>حساب المشرف - إيميل التوثيق</h4>
+        <input id="adminEmailInput" placeholder="إيميل المشرف للتوثيق" dir="ltr" style="text-align:left">
+        <input id="adminPhoneInput" placeholder="رقم المشرف">
+        <input id="adminCodeNew" placeholder="رمز جديد">
+        <button class="main" onclick="saveAdminAccount()">حفظ إيميل ورقم ورمز المشرف</button>
+        <p id="adminAccMsg" class="result"></p>
+        <h4>💰 تعديل الأسعار</h4>
+        <div class="priceRow"><b>الأسعار الحالية:</b><br><span id="currentPricesView" class="small"></span></div>
+        <label class="small">فردي:</label><input id="priceSingle" type="number">
+        <label class="small">عائلي:</label><input id="priceFamily" type="number">
+        <label class="small">عام:</label><input id="priceGeneral" type="number">
+        <label class="small">👑 ذهبي VIP:</label><input id="priceVip" type="number">
+        <button class="main" onclick="savePrices()">حفظ الأسعار الجديدة</button>
+        <p id="priceMsg" class="result"></p>
+        <button class="sec" onclick="resetPrices()">رجوع للأسعار الأساسية</button>
+        <h4>🎫 سعر الكوبون وسعر المشترك الذهبي</h4>
+        <input id="couponPriceInput" type="number" placeholder="سعر الكوبون">
+        <input id="goldReferralPriceInput" type="number" placeholder="سعر المشترك الذهبي">
+        <button class="main" onclick="saveCouponGoldPrices()">حفظ</button>
+        <p id="couponGoldPriceMsg" class="result"></p>
+        <p class="small" id="couponGoldPriceView"></p>
+        <h4>🔔 نص الإشعار</h4>
+        <input id="notifTextInput" placeholder="نص الإشعار">
+        <button class="main" onclick="changeNotifText()">حفظ نص الإشعار</button>
+        <button class="sec" onclick="deleteNotifText()">رجوع للنص الأساسي</button>
+        <h4>📩 رسائل المستخدمين</h4>
+        <div id="adminMsgs"></div>
+        <button class="sec" onclick="clearUserMsgs()">مسح رسائل المستخدمين</button>
+        <h4>📣 رسالة للكل</h4>
+        <input id="adminMsgInput" placeholder="رسالتك للكل...">
+        <button class="main" onclick="sendAdminMsg()">إرسال للكل</button>
+        <p id="adminMsgResult" class="result"></p>
+        <button class="sec" onclick="clearAdminMsgs()">مسح رسائل المشرف</button>
+        <h4>💬 رد على مستخدم</h4>
+        <input id="adminReplyInput" placeholder="اكتب ردك...">
+        <button class="main" onclick="sendAdminReply()">إرسال الرد</button>
+        <p id="adminReplyResult" class="result"></p>
+        <h4>⚠️ الاشتباهات</h4>
+        <div id="adminList"></div>
+        <button class="sec" onclick="clearAlerts()">مسح الاشتباهات</button>  
+        <h4>📝 طلبات رفع الاشتباه</h4>
+        <h4>📝 طلبات إلغاء الاشتباه</h4>
+        <div id="adminUnblocks"></div>
+        <h4>🔗 روابط مشبوهة</h4>
+        <div id="adminSusLinks"></div>
+        <h4>🔗 طلبات روابط</h4>
+        <div id="adminLinkReviews"></div>
+        <h4>💡 نصائح</h4>
+        <input id="newTipTitle" placeholder="عنوان النصيحة">
+        <textarea id="newTipText" placeholder="نص النصيحة"></textarea>
+        <button class="main" onclick="addCustomTip()">إضافة نصيحة</button>
+        <div id="adminTipsList"></div>
+        <h4>👑 إضافة VIP</h4>
+        <input id="vipPhone" placeholder="رقم المستخدم">
+        <select id="vipType"><option value="ذهبي">ذهبي</option><option value="بلاتيني">بلاتيني</option><option value="أسطوري">أسطوري</option></select>
+        <button class="main" onclick="addVip()">إضافة VIP</button>
+        <p id="vipMsg" class="result"></p>
+        <h4>👑 إضافة مشرف</h4>
+        <input id="newAdminPhone" placeholder="رقم المشرف الجديد">
+        <input id="newAdminName" placeholder="اسم المشرف">
+        <input id="newAdminEmail" placeholder="إيميل المشرف">
+        <input id="newAdminCode" placeholder="رمز المشرف">
+        <button class="main" onclick="addAdmin()">إضافة المشرف</button>
+        <p id="newAdminMsg" class="result"></p>
+        <h4>🎫 إنشاء كوبون</h4>
+        <input id="couponCode" placeholder="كود الكوبون">
+        <input id="couponDisc" type="number" placeholder="نسبة الخصم">
+        <input id="couponDesc" placeholder="وصف الكوبون">
+        <button class="main" onclick="createCoupon()">إنشاء كوبون</button>
+        <div id="adminCoupons"></div>
+        <h4>🎫 كوبون خاص</h4>
+        <input id="specialCouponPhone" placeholder="رقم المستخدم">
+        <input id="specialCouponCode" placeholder="كود الكوبون">
+        <input id="specialCouponDisc" type="number" placeholder="نسبة الخصم">
+        <button class="main" onclick="createSpecialCoupon()">إنشاء كوبون خاص</button>
+        <h4>🎨 تخصيص التطبيق</h4>
+        <input id="appNameInput" placeholder="اسم التطبيق">
+        <button class="main" onclick="changeAppName()">حفظ اسم التطبيق</button>
+        <input type="file" id="shieldImgInput" accept="image/*" onchange="uploadShieldImg(event)" style="display:none">
+        <button class="sec" onclick="document.getElementById('shieldImgInput').click()">رفع صورة الدرع</button>
+        <p id="shieldImgMsg" class="result"></p>
+        <button class="sec" onclick="removeShieldImg()">حذف صورة الدرع</button>
+        <input type="file" id="loginImgInput" accept="image/*" onchange="uploadLoginImg(event)" style="display:none">
+        <button class="sec" onclick="document.getElementById('loginImgInput').click()">رفع صورة الدخول</button>
+        <p id="imgMsg" class="result"></p>
+        <button class="sec" onclick="removeLoginImg()">حذف صورة الدخول</button>
+        <input type="file" id="homeImgInput" accept="image/*" onchange="uploadHomeImg(event)" style="display:none">
+        <button class="sec" onclick="document.getElementById('homeImgInput').click()">رفع صورة الرئيسية</button>
+        <p id="homeImgMsg" class="result"></p>
+        <button class="sec" onclick="removeHomeImg()">حذف صورة الرئيسية</button>
+        <p class="small">تغيير الألوان:</p>
+        <button class="sec" onclick="changeBg('#000')">خلفية سوداء</button>
+        <button class="sec" onclick="changeBg('#111')">خلفية رمادية</button>
+        <button class="sec" onclick="changeTextColor('#fff')">نص أبيض</button>
+        <button class="sec" onclick="resetTheme()">رجوع للثيم الأساسي</button>
+      </div>
+    </div>
+  </div>
+  <div class="bottom">
+    <button class="active" onclick="showMain('pageHome',this)">🏠<br>الرئيسية</button>
+    <button onclick="showMain('pageSuspicion',this)">⚠️<br>تنبيه</button>
+    <button onclick="showMain('pageSub',this)">💎<br>الاشتراكات</button>
+    <button onclick="showMain('pageProfile',this)">👤<br>ملفي</button>
+  </div>
+</div>
+
+<div id="payModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:999;overflow:auto">
+  <div class="card" style="width:90%;max-width:420px;margin:20px 0">
+    <h3 id="payTitle">اشتراك</h3>
+    <p id="payPrice" style="color:var(--gold);font-weight:bold"></p>
+    <p id="payLimit" class="small"></p>
+    <p id="payFinal" style="color:#2ecc71;font-weight:bold"></p>
+    <input id="couponInput" placeholder="عندك كوبون من صديقك؟ حطه هنا">
+    <button class="sec" onclick="applyCoupon()">تطبيق الكوبون</button>
+    <p id="couponMsg" class="result"></p>
+    <h4>💳 اختر طريقة الدفع</h4>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="sec payMethodBtn" onclick="selectPayMethod('mada')">💳 مدى</button>
+      <button class="sec payMethodBtn" onclick="selectPayMethod('visa')">Visa</button>
+      <button class="sec payMethodBtn" onclick="selectPayMethod('apple')"> Apple Pay</button>
+      <button class="sec payMethodBtn" onclick="selectPayMethod('stc')">STC Pay</button>
+    </div>
+    <p id="payMethodMsg" class="result" style="color:var(--gold)">اختر طريقة الدفع أولاً</p>
+    <div id="cardForm">
+      <label class="small">رقم البطاقة:</label>
+      <input id="cardNum" placeholder="1234 5678 9012 3456" maxlength="19">
+      <div style="display:flex;gap:8px"><input id="cardExpiry" placeholder="MM / YY" style="flex:1"><input id="cardCVV" placeholder="CVV" style="flex:1" maxlength="3"></div>
+      <label class="small">الاسم على البطاقة:</label>
+      <input id="cardName" placeholder="الاسم مثل ما هو على البطاقة">
+    </div>
+    <div id="stcForm" class="hidden"><label class="small">رقم STC Pay:</label><input id="stcNum" placeholder="05xxxxxxxx"></div>
+    <div id="appleForm" class="hidden"><p class="small center">بتنفتح لك نافذة Apple Pay للتأكيد</p></div>
+    <button class="main" onclick="confirmPay()">تأكيد الدفع وتفعيل الاشتراك</button>
+    <button class="sec" onclick="closePay()">إلغاء</button>
+    <p id="payMsg" class="result"></p>
+  </div>
+</div>
+
+<div id="userToast" class="hidden" style="position:fixed;top:12px;left:12px;right:12px;background:#1a0505;border:1px solid #ff4444;border-radius:14px;padding:14px;z-index:1000;text-align:center;color:#fff"><b>رسالة من درع</b><p id="toastText" class="small" style="color:#fff"></p><button class="main" onclick="closeToast()">حسناً، فهمت</button></div>
+
+<div id="subSuccessModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:1000;overflow:auto">
+  <div class="card" style="width:92%;max-width:430px;margin:20px 0">
+    <h3 class="center" style="color:var(--gold)">🎉 مبروك اشتركت في <span id="subSuccessPlan"></span></h3>
+    <div id="subSuccessList" class="feat"></div>
+    <div id="subSuccessFamily"></div>
+    <div class="goldBox" style="margin-top:12px"><b>🎁 كوبونك الخاص الجديد:</b><br><span id="subSuccessCoupon"></span></div>
+    <div class="goldBox" style="margin-top:10px;border-color:#ff4444"><b>🚫 حظر المكالمات المشبوهة</b><br><span class="small">صار متوفر لك الحين، روح ملفي، وفعّل الحظر أو طفّيه على كيفك</span><br><button class="main" style="margin-top:8px" onclick="closeSubSuccess();showMain('pageProfile');setTimeout(()=>{toggleBlockCalls()},400)">🚫 فعّل حظر المكالمات المشبوهة الحين</button></div>
+    <hr>
+    <h4>📝 طلب إلغاء اشتباه عن رقمك / رابطك</h4>
+    <input id="unblockNumInput" placeholder="رقمك 05xxxxxxxx أو رابطك https://...">
+    <textarea id="unblockReasonInput" placeholder="اكتب ليش تبي نلغي الاشتباه..."></textarea>
+    <button class="main" onclick="submitUnblockRequest()">إرسال طلب إلغاء الاشتباه</button>
+    <p id="unblockReqMsg" class="result"></p>
+    <button class="sec" onclick="closeSubSuccess()">حسناً، فهمت - ادخل للتطبيق</button>
+  </div>
+</div>
+
+<div id="forgotBox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:9999;justify-content:center;align-items:center">
+  <div style="background:#1a1a1a;border:1.5px solid #d4af37;border-radius:18px;padding:20px;width:90%;max-width:380px;color:#fff">
+    <h3 style="text-align:center;color:#d4af37;margin:0">🔐 استعادة كلمة المرور</h3>
+    <div id="forgotStep1">
+      <p style="color:#ccc;font-size:13px;text-align:center">ادخل رقم جوالك، بنرسل لك رمز تحقق على نفس الرقم</p>
+      <input id="forgotPhone" placeholder="05xxxxxxxx" style="width:100%;padding:12px;border-radius:10px;margin:8px 0">
+      <button class="main" onclick="sendForgotCode()" style="width:100%">📩 إرسال رمز التحقق</button>
+      <p id="forgotMsg1" class="result"></p>
+    </div>
+    <div id="forgotStep2" style="display:none">
+      <p style="color:#ccc;font-size:13px;text-align:center">وصلتك رسالة فيها رمز؟ ادخله هنا</p>
+      <input id="forgotCode" placeholder="رمز التحقق - 6 أرقام" style="width:100%;padding:12px;border-radius:10px;margin:8px 0">
+      <input id="forgotNewPass" type="password" placeholder="كلمة المرور الجديدة" style="width:100%;padding:12px;border-radius:10px;margin:8px 0">
+      <button class="main" onclick="resetPasswordWithCode()" style="width:100%">✅ تغيير كلمة المرور</button>
+      <p id="forgotMsg2" class="result"></p>
+    </div>
+    <button onclick="closeForgot()" style="width:100%;margin-top:10px;background:#333;color:#fff;padding:10px;border-radius:10px">إلغاء</button>
+  </div>
+</div>
+
+<div id="updateBanner" class="update-banner">فيه تحديث جديد لتطبيق درع<br><button onclick="applyUpdate()">تحديث الآن</button></div>
+<script>
+let DB=JSON.parse(localStorage.getItem('deraaDB239')||'{}');
+if(!DB.prices)DB.prices={single:29,family:49,general:79,vip:99};
+delete DB.prices.yearly;
+if(!DB.suspicions)DB.suspicions=[];
+if(!DB.tips)DB.tips=[{t:'لا ترسل رمز التحقق',x:'أي أحد يطلب منك رمز التحقق، لا ترسله أبداً.'},{t:'روابط البنوك',x:'البنك ما يرسل لك رابط تحديث بيانات.'}];
+if(!DB.coupons)DB.coupons=[];
+if(!DB.users)DB.users={};
+if(!DB.msgs)DB.msgs=[];
+if(!DB.adminMsgs)DB.adminMsgs=[];
+if(!DB.unblocks)DB.unblocks=[];
+if(!DB.vips)DB.vips=[];
+if(!DB.admins)DB.admins=[];
+if(!DB.settings)DB.settings={notif:'إذا اتصل عليك رقم عليه اشتباه، يجيك إشعار فوري قبل ما ترد',appName:'درع',couponPrice:0,goldReferralPrice:0};
+if(!DB.adminAccount)DB.adminAccount={email:'',phone:'',code:'1234'};
+let cur=null,curPlan='family',curPrice=0,curDisc=0,payMethod='';
+if(DB.currentPhone&&DB.users[DB.currentPhone]){cur=DB.users[DB.currentPhone];cur.isAdmin=false;}
+function saveAll(){localStorage.setItem('deraaDB239',JSON.stringify(DB))}
+function $(id){return document.getElementById(id)}
+function setT(id,txt){let e=$(id);if(e)e.textContent=txt}
+function todayKey(){return new Date().toDateString()}
+function genCoupon(){return 'DERAA-'+Math.random().toString(36).slice(2,7).toUpperCase()}
+function showToast(t){let e=$('toastText');if(e)e.textContent=t;let m=$('userToast');if(m)m.classList.remove('hidden')}
+function closeToast(){let m=$('userToast');if(m)m.classList.add('hidden')}
+function togglePass(id){let e=$(id);if(e)e.type=e.type==='password'?'text':'password'}
+function showUserLogin(){hideAll();let e=$('loginPage');if(e)e.classList.remove('hidden')}
+function showAdminLogin(){hideAll();let e=$('adminLoginPage');if(e)e.classList.remove('hidden')}
+function showRegister(){hideAll();let e=$('registerPage');if(e)e.classList.remove('hidden')}
+function backToChoice(){hideAll();let e=$('choicePage');if(e)e.classList.remove('hidden')}
+function hideAll(){['splash','choicePage','loginPage','adminLoginPage','registerPage','app'].forEach(i=>{let e=$(i);if(e)e.classList.add('hidden')})}
+function showMain(id,btn){['pageHome','pageSuspicion','pageSub','pageProfile'].forEach(p=>{let e=$(p);if(e)e.classList.add('hidden')});let t=$(id);if(t)t.classList.remove('hidden');document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0);if(id==='pageSub')renderSubs();if(cur)renderAll()}
+function getPlanBadge(plan){if(plan==='vip')return '👑 ذهبي VIP';if(plan==='general')return '💎 عام';if(plan==='family')return '💎 عائلي';if(plan==='single')return '💎 فردي';return 'مجاني'}
+function getPlanBadgeIcon(plan){if(plan==='vip')return '👑';if(plan==='general')return '💎';if(plan==='family')return '💎';if(plan==='single')return '💎';return ''}
+function getPlanTotal(plan){if(plan==='single')return 1;if(plan==='family')return 3;return 6}
+function getPlanName(plan){if(plan==='single')return '💎 فردي';if(plan==='family')return '💎 عائلي';if(plan==='general')return '💎 عام';if(plan==='vip')return '👑 ذهبي VIP';return plan}
+function isSubscribed(){return !!(cur&&cur.plan&&cur.plan!=='free')}
+function renderProfileVisibility(){
+  if(!cur) return;
+  let after = $('profileAfterSub');
+  if(after) after.style.display = 'block';
+  let gold = $('profileGoldCard');
+  if(gold) gold.style.display = 'block';
+
+  let free = !isSubscribed();
+  let ids = ['unblockNumInput','unblockNumInput2','unblockReasonInput','unblockReasonInput2','unblockPledge'];
+  ids.forEach(id=>{
+    let e = $(id);
+    if(!e) return;
+    let box = e.closest('div');
+    if(box) box.style.display = free ? 'none' : 'block';
+  });
+}
+function doRegister(){let n=$('regName')?$('regName').value.trim():'';let p=$('regPhone')?$('regPhone').value.trim().replace(/[\s-]/g,''):'';let e=$('regEmail')?$('regEmail').value.trim():'';let pw=$('regPass')?$('regPass').value:'';let pw2=$('regPass2')?$('regPass2').value:'';if(!n||!p||!pw){setT('regMsg','اكمل بياناتك - الاسم والجوال وكلمة المرور');return}if(pw!==pw2){setT('regMsg','كلمة المرور مو متطابقة');return}if(DB.users[p]){setT('regMsg','الرقم مسجل قبل - سجل دخول بداله');return}DB.users[p]={name:n,phone:p,email:e,pass:pw,plan:'free',count:0,date:todayKey(),coupon:'',block:false,showOnHome:false,showHomeChoice:'no',hasWon:false,myNums:[p],vip:'',points:0,hist:[],referrals:0};saveAll();setT('regMsg','تم إنشاء الحساب ✅ سجل دخول الحين');setTimeout(()=>{showUserLogin();if($('loginPhone'))$('loginPhone').value=p},800)}
+function checkRegCoupon(){let c=$('regCoupon')?$('regCoupon').value.trim().toUpperCase():'';let f=DB.coupons.find(x=>x.code.toUpperCase()===c);setT('regCouponMsg',f?'كوبون صحيح ✅ خصم '+f.disc+'%':'الكوبون غير صحيح')}
+function doLogin(){let p=$('loginPhone')?$('loginPhone').value.trim().replace(/[\s-]/g,''):'';let pw=$('loginPass')?$('loginPass').value:'';if(!p||!pw){setT('loginMsg','اكتب رقمك وكلمة المرور');return}let u=DB.users[p];if(!u){setT('loginMsg','هذا الرقم مو مسجل - سوي إنشاء حساب أولاً');return}if(u.pass!==pw){setT('loginMsg','رقم أو كلمة مرور غلط');return}cur=u;cur.isAdmin=false;DB.currentPhone=p;saveAll();if(!cur.myNums)cur.myNums=[p];if(cur.showHomeChoice===undefined)cur.showHomeChoice='no';if(cur.hasWon===undefined)cur.hasWon=false;setT('loginMsg','');enterApp()}
+function doAdminLogin(){let p=$('adminLoginPhone')?$('adminLoginPhone').value.trim():'';let c=$('adminLoginCode')?$('adminLoginCode').value.trim():'';if(!p||!c){setT('adminLoginMsg','اكتب رقم المشرف والرمز');return}if(!DB.adminAccount.phone||DB.adminAccount.phone===''){DB.adminAccount.phone=p;DB.adminAccount.code=c;saveAll();if(!DB.users[p])DB.users[p]={name:'مشرف',phone:p,email:'',pass:'',plan:'free',count:0,date:todayKey(),coupon:'',block:false,showOnHome:false,showHomeChoice:'no',hasWon:false,myNums:[p],vip:'',points:0,hist:[],referrals:0};cur=DB.users[p];cur.isAdmin=true;DB.currentPhone=p;saveAll();enterApp();return}let isMain=c===DB.adminAccount.code&&p===DB.adminAccount.phone;let extra=DB.admins.find(a=>a.phone===p&&a.code===c);if(!isMain&&!extra){setT('adminLoginMsg','بيانات المشرف غلط - تأكد من الرقم والرمز اللي حفظتهم');return}if(!DB.users[p])DB.users[p]={name:'مشرف',phone:p,email:'',pass:'',plan:'free',count:0,date:todayKey(),coupon:'',block:false,showOnHome:false,showHomeChoice:'no',hasWon:false,myNums:[p],vip:'',points:0,hist:[],referrals:0};cur=DB.users[p];cur.isAdmin=true;DB.currentPhone=p;saveAll();enterApp()}
+function enterApp(){hideAll();let a=$('app');if(a)a.classList.remove('hidden');renderAll();showMain('pageHome')}
+function logout(){cur=null;DB.currentPhone='';saveAll();hideAll();let c=$('choicePage');if(c)c.classList.remove('hidden')}
+function saveEmail(){if(!cur)return;cur.email=$('emailInput').value.trim();saveAll();setT('emailMsg','تم حفظ الإيميل ✅');renderAll()}
+function toggleLight(){document.body.classList.toggle('light');if(cur){cur.light=document.body.classList.contains('light')?'light':'dark';saveAll()}}
+function setLight(m){if(m==='light')document.body.classList.add('light');else document.body.classList.remove('light')}
+function toggleNotif(){let s=$('notifSwitch');if(!s)return;s.classList.toggle('on');let on=s.classList.contains('on');if(cur){cur.notifOn=on;saveAll()}setT('notifStatus',on?'مفعّلة':'متوقفة');if(on&&'Notification' in window&&Notification.permission!=='granted'&&Notification.permission!=='denied'){Notification.requestPermission()}}
+
+function toggleBlockCalls(){if(!cur)return;if(cur.plan==='free'){showToast('حظر المكالمات للمشتركين فقط');return}cur.block=!cur.block;saveAll();applyBlockUI();renderAll()}
+function applyBlockUI(){if(!cur)return;let sw=$('blockSwitch');if(!sw)return;if(cur.block)sw.classList.add('on');else sw.classList.remove('on');setT('blockStatus',cur.block?'مفعّل ✅':'متوقف - فعّله بعد الاشتراك')}
+function toggleShowOnHome(){if(!cur)return;if(cur.plan!=='vip'){showToast('هذي الميزة للذهبي 👑 بس');return}if(!cur.hasWon){showToast('عرض حسابك يصير بعد الفوز فقط - مو بعد الاشتراك على طول');setT('showHomeStatus','متوقف - يصير بعد الفوز فقط');return}if(cur.showHomeChoice==='no'){showToast('انت اخترت: لا تعرض حسابي - غير الخيار من تحت');return}cur.showOnHome=!cur.showOnHome;saveAll();let sw=$('showHomeSwitch');if(sw)sw.classList.toggle('on',cur.showOnHome);setT('showHomeStatus',cur.showOnHome?'مفعّل ✅ حسابك يطلع في الرئيسية':'متوقف - اختياري');renderAll()}
+function setShowHomeChoice(v){if(!cur)return;if(cur.plan!=='vip'){showToast('للذهبي 👑 بس');return}cur.showHomeChoice=v;if(v==='no')cur.showOnHome=false;saveAll();renderShowHomeOptions();renderAll();showToast(v==='no'?'تم: لا تعرض حسابي':v==='win'?'تم: اعرض حسابي عند الفوز فقط 🏆':'تم: اعرض حسابي دائماً بعد الفوز')}
+function renderShowHomeOptions(){let box=$('showHomeOptionsBox');if(!box)return;if(!cur||cur.plan!=='vip'){box.style.display='none';box.innerHTML='';return}box.style.display='block';let c=cur.showHomeChoice||'no';box.innerHTML='<div style="background:#1a1a1a;border:1.5px solid #d4af37;border-radius:12px;padding:12px;margin-top:10px"><b style="color:#ffd700">📺 عرض حسابي في الرئيسية - للذهبي 👑</b><br><span class="small" style="color:#ccc">هذا الخيار ما يتفعل بعد الاشتراك على طول - يتفعل بعد الفوز فقط</span><br><br><label style="display:block;margin:6px 0"><input type="radio" name="shc" '+(c==='no'?'checked':'')+' onclick="setShowHomeChoice(\'no\')"> لا تعرض حسابي أبداً</label><label style="display:block;margin:6px 0"><input type="radio" name="shc" '+(c==='win'?'checked':'')+' onclick="setShowHomeChoice(\'win\')"> اعرض حسابي عند الفوز فقط 🏆</label><label style="display:block;margin:6px 0"><input type="radio" name="shc" '+(c==='always'?'checked':'')+' onclick="setShowHomeChoice(\'always\')"> اعرض حسابي دائماً بعد الفوز</label><p class="small" style="color:#ffd700">حالتك الحين: '+(cur.hasWon?'فزت ✅ - العرض شغال حسب اختيارك':'ما فزت بعد - العرض متوقف')+'</p></div>'}
+function searchNumber(){if(!cur)return;let q=$('searchNum').value.trim();if(!q){setT('searchResult','اكتب رقم');return}if(cur.date!==todayKey()){cur.date=todayKey();cur.count=0}if(cur.plan==='free'&&cur.count>=3){setT('searchResult','خلصت بحوثك المجانية اليوم (3/3)');return}cur.count++;cur.hist.unshift(q+' - '+new Date().toLocaleString('ar-SA'));let found=DB.suspicions.filter(r=>r.num===q);setT('searchResult',found.length?'⚠️ عليه اشتباه: '+found[0].reason:'✅ الرقم عادي - ما عليه اشتباه');saveAll();renderAll()}
+function searchLink(){if(!cur)return;let q=$('searchLink').value.trim().toLowerCase();if(!q){setT('searchResult','اكتب الرابط');return}if(cur.date!==todayKey()){cur.date=todayKey();cur.count=0}if(cur.plan==='free'&&cur.count>=3){setT('searchResult','خلصت بحوثك المجانية اليوم (3/3)');return}cur.count++;cur.hist.unshift(q+' - '+new Date().toLocaleString('ar-SA'));let clean=q.replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/$/,'');let list=[];if(DB.susLinks)list=list.concat(DB.susLinks);if(DB.linkReports)list=list.concat(DB.linkReports);if(DB.suspicions)list=list.concat(DB.suspicions);let found=list.filter(r=>{let t=JSON.stringify(r).toLowerCase().replace(/https?:\/\//g,'').replace(/www\./g,'');return t.includes(clean)});setT('searchResult',found.length?'⚠️ هذا الرابط عليه اشتباه - لا تفتحه':'✅ ما لقينا اشتباه على هذا الرابط');saveAll();renderAll()}
+function previewAttach(e,previewId){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{let el=$(previewId);if(el)el.innerHTML='<img src="'+r.result+'" style="width:120px;border-radius:10px">'};r.readAsDataURL(f)}
+function sendReport(){if(cur && cur.plan==='free'){setT('repMsg','رفع تنبيه الاشتباه للمشتركين فقط - اشترك عشان ترفع اشتباه');showToast('رفع الاشتباه للمشتركين فقط');return}let n=$('suspNum').value.trim(),r=$('repText').value.trim();if(!n){setT('repMsg','اكتب الرقم');return}let pledge=$('repPledge');if(pledge&&!pledge.checked){setT('repMsg','فعّل التعهد أولاً: أتعهد أن اشتباهي صحيح وأنا مسؤول عنه');return}let myPhone=cur?cur.phone:'';if(DB.suspicions.some(x=>x.num===n&&x.by===myPhone&&myPhone!=='')){setT('repMsg','انت بلغت على هذا الرقم من قبل - ما تنحسب مرتين، لازم أرقام مختلفة تبلغ');return}DB.suspicions.push({num:n,reason:r||$('repType').value,by:myPhone,at:new Date().toLocaleString('ar-SA')});if(cur){cur.points=(cur.points||0)+10}saveAll();setT('repMsg','تم رفع الاشتباه ✅ - وصل إشعار للمشرف أنك رفعت اشتباه، وانت مسؤول عن اشتباهك بتعهدك.');notifyAdminForSuspicion(n);renderAll()}
+function sendLinkReport(){if(cur && cur.plan==='free'){setT('susLinkMsg','رفع الاشتباه للمشتركين فقط');showToast('رفع الاشتباه للمشتركين فقط');return}let n=$('susLinkUrl').value.trim(),r=$('susLinkText').value.trim();if(!n){setT('susLinkMsg','اكتب الرابط');return}let pledge=$('linkPledge');if(pledge&&!pledge.checked){setT('susLinkMsg','فعّل التعهد أولاً: أتعهد أن اشتباهي صحيح وأنا مسؤول عنه');return}let myPhone2=cur?cur.phone:'';if(DB.suspicions.some(x=>x.num===n&&x.by===myPhone2&&myPhone2!=='')){setT('susLinkMsg','انت بلغت على هذا الرابط من قبل - ما تنحسب مرتين');return}DB.suspicions.push({num:n,reason:r||$('susLinkType').value,by:myPhone2,at:new Date().toLocaleString('ar-SA')});if(cur){cur.points=(cur.points||0)+10}saveAll();setT('susLinkMsg','تم رفع الاشتباه على الرابط ✅ - وصل إشعار للمشرف، وانت مسؤول عن اشتباهك بتعهدك.');notifyAdminForSuspicion(n);renderAll()}
+function kullunaMsg(){setT('kullunaMsg','للاشتباه الرسمي ارسل رسالة إلى كلنا أمن 330330')}
+function submitUnblockRequest(){if(cur && cur.plan==='free'){setT('unblockReqMsg','طلب إلغاء الاشتباه للمشتركين فقط - اشترك أولاً');showToast('إلغاء الاشتباه للمشتركين فقط');return}let n=$('unblockNumInput').value.trim(),r=$('unblockReasonInput').value.trim();if(!n){setT('unblockReqMsg','اكتب رقمك أو رابطك');return}DB.unblocks.push({num:n,reason:r,by:cur?cur.phone:'',at:new Date().toLocaleString('ar-SA')});saveAll();setT('unblockReqMsg','تم إرسال طلبك ✅ - وصل إشعار للمشرف');showToast('وصل طلب إلغاء اشتباه جديد')}
+function submitUnblockRequest2(){if(cur && cur.plan==='free'){setT('unblockReqMsg2','طلب إلغاء الاشتباه للمشتركين فقط - اشترك أولاً');showToast('إلغاء الاشتباه للمشتركين فقط');return}let n=$('unblockNumInput2').value.trim(),r=$('unblockReasonInput2').value.trim();if(!n){setT('unblockReqMsg2','اكتب رقمك أو رابطك');return}let pledge=$('unblockPledge');if(pledge&&!pledge.checked){setT('unblockReqMsg2','فعّل التعهد أولاً');return}DB.unblocks.push({num:n,reason:r,by:cur?cur.phone:'',at:new Date().toLocaleString('ar-SA')});saveAll();setT('unblockReqMsg2','تم إرسال طلبك ✅ - وصل إشعار للمشرف، وانت مسؤول عن طلبك بتعهدك.');showToast('وصل طلب إلغاء اشتباه جديد')}
+
+function getOffers(){let P=DB.prices;return{single:'1 - 💎 فردي - 1 رقم<br>💰 السعر: '+P.single+' ر.س / شهري<br>✅ انت لحالك - 1 رقم<br>✅ بحث غير محدود<br>✅ حظر المكالمات المشبوهة<br>✅ طلب إلغاء اشتباه',family:'2 - 💎 عائلي - 3 أرقام<br>💰 السعر: '+P.family+' ر.س / شهري<br>✅ انت رقم 1 + تضيف رقمين بس تحته<br>✅ 3 أرقام محمية<br>✅ بحث غير محدود<br>✅ حظر المكالمات<br>✅ طلب إلغاء اشتباه',general:'3 - 💎 عام - 6 أرقام<br>💰 السعر: '+P.general+' ر.س / شهري<br>✅ انت رقم 1 + تضيف 5 أرقام تحته<br>✅ 6 أرقام محمية<br>✅ بحث غير محدود<br>✅ حظر + إلغاء اشتباه',vip:'4 - 👑 ذهبي VIP - 6 أرقام<br>💰 السعر: '+P.vip+' ر.س / شهري - يتجدد كل شهر<br>✅ انت رقم 1 + تضيف 5 أرقام تحته<br>👑 شارة ذهبي في ملفك<br>⭐ ترقية: ذهبي - بلاتيني - أسطوري<br>🎁 الأسطوري يدخل سحب كل 3 شهور<br>🏆 الفائز هديه رمزيه + شهرين مجاناً<br>📺 عرض حسابك في الرئيسية - عند الفوز فقط - اختياري مو اجباري'}}
+function renderSubs(){let plans=[{id:'single',name:'💎 فردي',desc:'1 رقم - انت لحالك',icon:'',tag:'الأكثر مرونة'},{id:'family',name:'💎 عائلي',desc:'3 أرقام - انت + 2',icon:'',tag:'الأكثر شيوعاً'},{id:'general',name:'💎 عام',desc:'6 أرقام - انت + 5',icon:'',tag:'الأكثر استخداماً'},{id:'vip',name:'👑 ذهبي VIP',desc:'6 أرقام - انت + 5 + ترقية',icon:'',tag:'👑 VIP مميز'}];let el=$('subsContainer');if(!el)return;el.innerHTML=plans.map(pl=>'<div onclick="selectPlan(event,this,\''+pl.id+'\')" class="plan-card" style="background:#1a1a1a;border:1px solid #333;border-radius:16px;padding:14px;margin:12px 0;cursor:pointer;position:relative"><div style="position:absolute;top:0;left:0;background:#d4af37;color:#000;font-size:11px;font-weight:900;padding:4px 10px;border-radius:0 0 12px 0">'+pl.tag+'</div><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:22px">'+pl.icon+' <b>'+pl.name+'</b></span><span class="plan-check" style="width:24px;height:24px;border-radius:50%;border:1.5px solid #d4af37;display:flex;align-items:center;justify-content:center"></span></div><p class="small">'+pl.desc+'</p><b style="color:#d4af37">'+DB.prices[pl.id]+' ر.س / شهري</b><div class="plan-detail" style="display:none;margin-top:10px"></div></div>').join('');let P=DB.prices;if($('currentPricesView'))$('currentPricesView').textContent='💎 فردي '+P.single+' | 💎 عائلي '+P.family+' | 💎 عام '+P.general+' | 👑 ذهبي '+P.vip;if($('priceSingle'))$('priceSingle').value=P.single;if($('priceFamily'))$('priceFamily').value=P.family;if($('priceGeneral'))$('priceGeneral').value=P.general;if($('priceVip'))$('priceVip').value=P.vip}
+function selectPlan(ev,el,plan){if(ev)ev.stopPropagation();let detail=el.querySelector('.plan-detail');let isOpen=detail&&detail.style.display==='block';document.querySelectorAll('.plan-card').forEach(c=>{c.style.border='1px solid #333';c.style.boxShadow='none';let ch=c.querySelector('.plan-check');if(ch){ch.innerHTML='';ch.style.background='transparent';}let d=c.querySelector('.plan-detail');if(d)d.style.display='none'});if(isOpen){curPlan='';let b=$('priceBox');if(b)b.style.display='none';return}curPlan=plan;el.style.border='1.5px solid #d4af37';el.style.boxShadow='0 0 0 1px #d4af37';let chk=el.querySelector('.plan-check');if(chk){chk.innerHTML='✓';chk.style.background='#d4af37';chk.style.color='#000'}if(detail){detail.style.display='block';detail.innerHTML=getOffers()[curPlan]+'<br><button onclick="event.stopPropagation();openPayFromPlan()" style="width:100%;background:#000;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:900;margin-top:8px">اشترك الحين - '+getPlanName(curPlan)+'</button>'}let box=$('priceBox');if(box)box.style.display='none'}
+function openPayFromPlan(){let P=DB.prices;openPay(curPlan,getPlanName(curPlan),P[curPlan])}
+function openPay(id,name,price){if(!id){setT('payMsg','اختر باقة أولاً');return}curPlan=id;curPrice=price;curDisc=0;payMethod='';setT('payTitle','اشتراك - '+name);setT('payPrice',price+' ر.س / شهري');setT('payLimit',id==='single'?'1 رقم - انت لحالك':id==='family'?'3 أرقام - انت + 2':'6 أرقام - انت + 5');setT('payFinal','المبلغ النهائي: '+price+' ر.س');if($('couponInput'))$('couponInput').value='';setT('couponMsg','');setT('payMethodMsg','اختر طريقة الدفع أولاً');setT('payMsg','');let m=$('payModal');if(m)m.classList.remove('hidden')}
+function closePay(){let m=$('payModal');if(m)m.classList.add('hidden')}
+function applyCoupon(){let c=$('couponInput').value.trim().toUpperCase();let f=DB.coupons.find(x=>x.code.toUpperCase()===c);if(!f){setT('couponMsg','الكوبون غير صحيح');return}curDisc=f.disc;let final=Math.round(curPrice*(1-curDisc/100));setT('payFinal','بعد خصم '+curDisc+'% : '+final+' ر.س');setT('couponMsg','تم تطبيق الخصم ✅')}
+function onCouponClick(){if(!cur||!cur.coupon){setT('shareMsg','اشترك عشان يجيك كوبونك');return}if(navigator.clipboard)navigator.clipboard.writeText(cur.coupon);setT('shareMsg','تم نسخ كوبونك ✅ انشره ويزيد خصمك');showToast('تم نسخ كوبونك: '+cur.coupon)}
+function selectPayMethod(m){payMethod=m;setT('payMethodMsg','اخترت: '+m+' ✅');let cf=$('cardForm');if(cf)cf.classList.toggle('hidden',m==='stc'||m==='apple');let sf=$('stcForm');if(sf)sf.classList.toggle('hidden',m!=='stc');let af=$('appleForm');if(af)af.classList.toggle('hidden',m!=='apple')}
+function confirmPay(){if(!payMethod){setT('payMsg','اختر طريقة الدفع أولاً');return}if(!cur){setT('payMsg','سجل دخول أولاً');return}if(!curPlan){setT('payMsg','اختر باقة أولاً');return}let ok=confirm('تأكيد الاشتراك؟\nالباقة: '+getPlanName(curPlan)+'\nالسعر: '+curPrice+' ر.س / شهري\nطريقة الدفع: '+payMethod+'\nاضغط موافق للتأكيد.');if(!ok){setT('payMsg','تم إلغاء التأكيد');return}cur.plan=curPlan;let d=new Date();d.setMonth(d.getMonth()+1);cur.subEnd=d.toLocaleDateString('ar-SA');cur.subStart=new Date().toLocaleDateString('ar-SA');if(!cur.myNums)cur.myNums=[cur.phone];cur.coupon=genCoupon();cur.showOnHome=false;cur.showHomeChoice='no';cur.hasWon=false;saveAll();renderAll();closePay();showMain('pageProfile');setT('subSuccessPlan',getPlanName(curPlan));let sl=$('subSuccessList');if(sl)sl.innerHTML='✅ بحث غير محدود<br>✅ حظر المكالمات المشبوهة<br>✅ طلب إلغاء اشتباه<br><span class="small">يتجدد كل شهر - ينتهي: '+cur.subEnd+'</span>';setT('subSuccessCoupon',cur.coupon);let mm=$('subSuccessModal');if(mm)mm.classList.remove('hidden');showToast('✅ تم تأكيد اشتراكك في '+getPlanName(curPlan)+' - أهلاً فيك في درع بلس');setTimeout(()=>{renderMyNums();renderCurrentSubBox();renderShowHomeOptions()},100)}
+function closeSubSuccess(){let m=$('subSuccessModal');if(m)m.classList.add('hidden')}
+
+function cancelSubscription(){if(!cur)return;cur.plan='free';cur.block=false;cur.showOnHome=false;saveAll();setT('cancelMsg','تم إلغاء الاشتراك، رجعت للمجاني');renderAll()}
+function addExtraNum(){if(!cur)return;let n=$('newExtraNum').value.trim();if(!n){setT('extraNumMsg','اكتب الرقم');return}if(cur.plan==='free'){setT('extraNumMsg','اشترك أولاً عشان تضيف أرقام');return}let total=getPlanTotal(cur.plan);if(!cur.myNums)cur.myNums=[cur.phone];if(cur.myNums.length>=total){setT('extraNumMsg','وصلت للحد - باقتك '+total+' أرقام بس');return}if(cur.myNums.includes(n)){setT('extraNumMsg','الرقم مضاف قبل');return}cur.myNums.push(n);saveAll();setT('extraNumMsg','تم إضافة الرقم ✅');$('newExtraNum').value='';renderMyNums();renderCurrentSubBox()}
+function delExtraNum(i){if(!cur||i===0)return;cur.myNums.splice(i,1);saveAll();renderMyNums();renderCurrentSubBox()}
+function renderMyNums(){if(!cur)return;let box=$('myNumsBox');if(!box)return;if(!cur.plan||cur.plan==='free'){box.style.display='none';return}box.style.display='block';if(!cur.myNums||cur.myNums.length===0)cur.myNums=[cur.phone];let total=getPlanTotal(cur.plan);let canAdd=total-1;let added=cur.myNums.length-1;let left=canAdd-added;let list=$('myNumsList');if(list){list.innerHTML=cur.myNums.map((n,i)=>{if(i===0)return '<div style="display:flex;justify-content:space-between;background:#333;padding:8px;border-radius:8px;margin:5px 0"><span>1 - '+n+' (انت 👤)</span><span style="color:#2ecc71">أساسي</span></div>';return '<div style="display:flex;justify-content:space-between;background:#222;padding:8px;border-radius:8px;margin:5px 0"><span>'+(i+1)+' - '+n+'</span><button onclick="delExtraNum('+i+')" style="background:#ff4444;color:#fff;padding:4px 10px;border-radius:6px">حذف</button></div>'}).join('')}let info=$('myNumsInfo');if(info)info.textContent='باقتك: '+total+' أرقام - انت رقم 1، باقي لك تضيف '+Math.max(0,left)+' أرقام'}
+function renderCurrentSubBox(){renderMyNums()}
+function renderVipProgress(){if(!cur)return;let pts=cur.points||0;if(cur.plan==='vip'){let level=pts>=100?'أسطوري':pts>=50?'بلاتيني':'ذهبي';setT('vipLevel',level);let b=$('vipBar');if(b)b.style.width=Math.min(pts,100)+'%';setT('vipDrawStatus',level==='أسطوري'?'🎉 دخلت السحب - سحب كل 3 شهور':'تفاعل وانشر عشان تترقى');return}setT('vipLevel','ذهبي - اشترك في الذهبي عشان تترقى');let b2=$('vipBar');if(b2)b2.style.width='0%';setT('vipDrawStatus','اشترك في الذهبي 👑 عشان تترقى وتدخل السحب')}
+function sendToAdmin(){if(!cur)return;let v=$('userToAdminMsg').value.trim();if(!v)return;DB.msgs.push({from:cur.phone,name:cur.name,text:v,at:new Date().toLocaleString('ar-SA')});saveAll();setT('userToAdminResult','تم إرسال رسالتك للمشرف ✅');$('userToAdminMsg').value='';renderAll()}
+function sendAdminReply(){let v=$('adminReplyInput').value.trim();if(!v)return;DB.msgs.push({from:'admin',name:'المشرف',text:v,at:new Date().toLocaleString('ar-SA')});saveAll();setT('adminReplyResult','تم الرد ✅');renderAll()}
+function clearUserMsgs(){DB.msgs=[];saveAll();renderAll()}
+function sendAdminMsg(){let v=$('adminMsgInput').value.trim();if(!v)return;DB.adminMsgs.push({text:v,at:new Date().toLocaleString('ar-SA')});saveAll();setT('adminMsgResult','تم الإرسال للكل ✅');renderAll()}
+function clearAdminMsgs(){DB.adminMsgs=[];saveAll();renderAll()}
+function addCustomTip(){let t=$('newTipTitle').value.trim(),x=$('newTipText').value.trim();if(!t||!x)return;DB.tips.push({t,x});saveAll();renderAll()}
+function clearAlerts(){DB.suspicions=[];saveAll();renderAll()}
+function savePrices(){DB.prices={single:+$('priceSingle').value||0,family:+$('priceFamily').value||0,general:+$('priceGeneral').value||0,vip:+$('priceVip').value||0};saveAll();setT('priceMsg','تم حفظ الأسعار ✅ - 4 باقات شهرية');renderSubs();renderAll()}
+function resetPrices(){DB.prices={single:29,family:49,general:79,vip:99};saveAll();renderSubs();setT('priceMsg','رجعنا للأسعار الأساسية')}
+function saveCouponGoldPrices(){let cp=+$('couponPriceInput').value||0;let gp=+$('goldReferralPriceInput').value||0;if(!DB.settings)DB.settings={};DB.settings.couponPrice=cp;DB.settings.goldReferralPrice=gp;saveAll();setT('couponGoldPriceMsg','تم الحفظ ✅ سعر الكوبون: '+cp+' ر.س | سعر المشترك الذهبي: '+gp+' ر.س');renderCouponGoldPrices()}
+function renderCouponGoldPrices(){if(!DB.settings)return;if($('couponPriceInput'))$('couponPriceInput').value=DB.settings.couponPrice||'';if($('goldReferralPriceInput'))$('goldReferralPriceInput').value=DB.settings.goldReferralPrice||'';if($('couponGoldPriceView'))$('couponGoldPriceView').textContent='الحالي: سعر الكوبون '+(DB.settings.couponPrice||0)+' ر.س | سعر المشترك الذهبي '+(DB.settings.goldReferralPrice||0)+' ر.س'}
+function changeBg(v){document.body.style.background=v}
+function changeTextColor(v){document.body.style.color=v}
+function changeGold(v){document.documentElement.style.setProperty('--gold',v)}
+function resetTheme(){document.body.style.background='';document.body.style.color=''}
+function changeAppName(){DB.settings.appName=$('appNameInput').value||'درع';saveAll()}
+function uploadShieldImg(e){let r=new FileReader();r.onload=()=>{DB.settings.shieldImg=r.result;saveAll();setT('shieldImgMsg','تم ✅')};r.readAsDataURL(e.target.files[0])}
+function removeShieldImg(){DB.settings.shieldImg='';saveAll();renderAll()}
+function uploadLoginImg(e){let r=new FileReader();r.onload=()=>{DB.settings.loginImg=r.result;if($('loginBanner'))$('loginBanner').src=r.result;saveAll();setT('imgMsg','تم ✅')};r.readAsDataURL(e.target.files[0])}
+function removeLoginImg(){DB.settings.loginImg='';saveAll();renderAll()}
+function uploadHomeImg(e){let r=new FileReader();r.onload=()=>{DB.settings.homeImg=r.result;if($('homeBanner'))$('homeBanner').src=r.result;saveAll();setT('homeImgMsg','تم ✅')};r.readAsDataURL(e.target.files[0])}
+function removeHomeImg(){DB.settings.homeImg='';saveAll();renderAll()}
+function changeNotifText(){DB.settings.notif=$('notifTextInput').value.trim();saveAll();renderAll()}
+function deleteNotifText(){DB.settings.notif='إذا اتصل عليك رقم عليه اشتباه، يجيك إشعار فوري قبل ما ترد';saveAll();renderAll()}
+function addVip(){let p=$('vipPhone').value.trim(),t=$('vipType').value;if(!p)return;DB.vips.push({phone:p,type:t});if(DB.users[p])DB.users[p].vip=t;saveAll();setT('vipMsg','تم ✅');renderAll()}
+function addAdmin(){let p=$('newAdminPhone').value.trim(),n=$('newAdminName').value.trim(),e=$('newAdminEmail').value.trim(),c=$('newAdminCode').value.trim();if(!p||!c)return;DB.admins.push({phone:p,name:n,email:e,code:c});saveAll();setT('newAdminMsg','تم إضافة المشرف ✅');renderAll()}
+function createCoupon(){let c=$('couponCode').value.trim(),d=+($('couponDisc').value||0),desc=$('couponDesc').value;if(!c)return;DB.coupons.push({code:c,disc:d,desc});saveAll();renderAll()}
+function createSpecialCoupon(){let p=$('specialCouponPhone').value.trim(),c=$('specialCouponCode').value.trim(),d=+($('specialCouponDisc').value||0);if(!p||!c)return;DB.coupons.push({code:c,disc:d,desc:'خاص لـ '+p});saveAll();renderAll()}
+function saveAdminAccount(){DB.adminAccount={email:$('adminEmailInput').value,phone:$('adminPhoneInput').value,code:$('adminCodeNew').value||DB.adminAccount.code};saveAll();setT('adminAccMsg','تم حفظ حساب المشرف ✅')}
+function shareToIncreaseDiscount(){if(!cur||!cur.coupon){setT('shareMsg','اشترك عشان يجيك كوبونك');return}if(navigator.clipboard)navigator.clipboard.writeText(cur.coupon);setT('shareMsg','تم نسخ كوبونك ✅ انشره ويزيد خصمك')}
+function renderAll(){if(!cur)return;let badge=getPlanBadge(cur.plan);let badgeIcon=getPlanBadgeIcon(cur.plan);setT('profileName',cur.name+' '+badgeIcon);setT('welcomeName',cur.name+' '+badgeIcon);setT('myPhone',cur.phone);setT('myEmail',cur.email||'-');setT('myRole',cur.isAdmin?'مشرف 👑':'مستخدم');setT('homeRole',(cur.isAdmin?'مشرف 👑':'مستخدم')+' - '+badge);setT('myPlan',cur.plan==='free'?'مجاني - 3 بحوث يومياً':'مشترك - '+getPlanName(cur.plan)+' - شهري');setT('myCount',cur.count+' / '+(cur.plan==='free'?'3':'غير محدود'));setT('searchLeft',cur.plan==='free'?'باقي لك '+(3-cur.count)+' بحوث اليوم':'بحث غير محدود ✅ - '+getPlanName(cur.plan));setT('myCoupon',cur.coupon||'لا يوجد - اشترك عشان يجيك كوبونك');setT('homeMyCoupon',cur.coupon||'اشترك عشان يجيك كوبونك');setT('profileBadge',cur.plan==='vip'?'👑':(cur.vip||''));setT('welcomeBadge',cur.plan==='vip'?'👑 ذهبي VIP':badge);let aa=$('adminArea');if(aa)aa.style.display=cur.isAdmin?'block':'none';setT('adminWho',cur.isAdmin?'أنت مشرف ✅':'');if($('autoNotifText2'))$('autoNotifText2').textContent=DB.settings.notif;if($('currentNotifView'))$('currentNotifView').textContent=DB.settings.notif;let tl=$('tipsList');if(tl)tl.innerHTML=DB.tips.map(t=>'<p><b>'+t.t+'</b><br><span class="small">'+t.x+'</span></p>').join('');let ib=$('userInbox');if(ib)ib.innerHTML=DB.msgs.map(m=>'<p class="small">'+m.name+': '+m.text+' - '+m.at+'</p>').join('')||'لا رسائل';let am=$('adminMsgsList');if(am)am.innerHTML=DB.adminMsgs.map(m=>'<p class="small">📣 '+m.text+' - '+m.at+'</p>').join('');let adm=$('adminMsgs');if(adm)adm.innerHTML=DB.msgs.map(m=>'<p class="small">'+m.name+' ('+m.from+'): '+m.text+' - '+m.at+'</p>').join('')||'لا رسائل';let ac=$('adminCoupons');if(ac)ac.innerHTML=DB.coupons.map(c=>'<p class="small">'+c.code+' - '+c.disc+'% - '+c.desc+'</p>').join('');let adl=$('adminList');if(adl)adl.innerHTML=getSuspicionStatsHTML()||'لا تنبيهات';let au=$('adminUnblocks');if(au)au.innerHTML=DB.unblocks.map(u=>'<p class="small">'+u.num+' - '+u.reason+'</p>').join('')||'لا طلبات';let asl=$('adminSusLinks');if(asl)asl.innerHTML=DB.suspicions.filter(r=>r.num.includes('http')).map(r=>'<p class="small">'+r.num+'</p>').join('')||'لا روابط';let alr=$('adminLinkReviews');if(alr)alr.innerHTML=DB.unblocks.filter(u=>u.num.includes('http')).map(r=>'<p class="small">'+r.num+'</p>').join('')||'لا طلبات روابط';let atl=$('adminTipsList');if(atl)atl.innerHTML=DB.tips.map((t,i)=>'<p class="small">'+t.t+' <button class="delBtn" onclick="delTip('+i+')">حذف</button></p>').join('');if($('showHomeSwitch'))$('showHomeSwitch').classList.toggle('on',!!cur.showOnHome);setT('showHomeStatus',cur.showOnHome?'مفعّل ✅ حسابك يطلع في الرئيسية':cur.plan==='vip'?'متوقف - يصير بعد الفوز فقط':'متوقف - للذهبي 👑 بس');renderProfileVisibility();renderSubs();applyBlockUI();renderVipProgress();renderMyNums();renderCouponGoldPrices();renderShowHomeOptions()}
+function delTip(i){DB.tips.splice(i,1);saveAll();renderAll()}
+function delAdminMsg(i){DB.adminMsgs.splice(i,1);saveAll();renderAll()}
+const STC_SMS_CONFIG={enabled:false,apiUrl:'https://api.stc.com.sa/sms/send',apiKey:'PUT_YOUR_STC_API_KEY_HERE',senderName:'DARA'};
+let _forgotCode='',_forgotPhone='';
+function openForgot(){let b=$('forgotBox');if(b)b.style.display='flex';let s1=$('forgotStep1');if(s1)s1.style.display='block';let s2=$('forgotStep2');if(s2)s2.style.display='none'}
+function closeForgot(){let b=$('forgotBox');if(b)b.style.display='none'}
+async function sendForgotCode(){let ph=$('forgotPhone')?$('forgotPhone').value.trim():'';if(!ph||ph.length<10){setT('forgotMsg1','اكتب رقم جوال صحيح 05xxxxxxxx');return}let user=DB.users[ph];if(!user){setT('forgotMsg1','هذا الرقم مو مسجل عندنا - سوي إنشاء حساب');return}_forgotPhone=ph;_forgotCode=String(Math.floor(100000+Math.random()*900000));if(STC_SMS_CONFIG.enabled){try{await fetch(STC_SMS_CONFIG.apiUrl,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+STC_SMS_CONFIG.apiKey},body:JSON.stringify({to:ph,message:'رمز استعادة درع: '+_forgotCode,sender:STC_SMS_CONFIG.senderName})})}catch(e){}}else{alert('وضع التجربة - رمزك هو: '+_forgotCode+'\nبعد ربط STC بيوصل برسالة SMS')}setT('forgotMsg1','تم إرسال الرمز على '+ph+' ✅');let s1=$('forgotStep1');if(s1)s1.style.display='none';let s2=$('forgotStep2');if(s2)s2.style.display='block'}
+function resetPasswordWithCode(){let code=$('forgotCode')?$('forgotCode').value.trim():'';let np=$('forgotNewPass')?$('forgotNewPass').value.trim():'';if(code!==_forgotCode){setT('forgotMsg2','الرمز غلط، تأكد منه');return}if(!np||np.length<4){setT('forgotMsg2','كلمة المرور لازم 4 أحرف على الأقل');return}let user=DB.users[_forgotPhone];if(!user){setT('forgotMsg2','المستخدم مو موجود');return}user.pass=np;saveAll();setT('forgotMsg2','تم تغيير كلمة المرور ✅ ادخل فيها الحين');setTimeout(()=>{closeForgot()},1200)}
+setTimeout(()=>{let s=$('splash');if(s)s.style.display='none';let c=$('choicePage');if(c)c.classList.remove('hidden');if(cur){hideAll();let a=$('app');if(a)a.classList.remove('hidden');renderAll();showMain('pageHome')}},1500);
+function getSuspicionStats(){let m={};DB.suspicions.forEach(r=>{if(!m[r.num])m[r.num]={num:r.num,count:0,reporters:[],last:r.at,reasons:[]};let g=m[r.num];if(r.by&&!g.reporters.includes(r.by))g.reporters.push(r.by);g.count=g.reporters.length;g.last=r.at;if(r.reason&&!g.reasons.includes(r.reason))g.reasons.push(r.reason)});return Object.values(m)}
+function getSuspicionStatsHTML(){return getSuspicionStats().map(g=>{let danger=g.count>=10;return '<div style="background:'+(danger?'#ffe5e5':'#f5f5f5')+';padding:10px;border-radius:10px;margin-bottom:8px;border:1px solid '+(danger?'#ff3b30':'#ddd')+'"><b>📱 '+g.num+'</b><br>تم رفع اشتباه عليه من: <b>'+g.count+' رقم مختلف</b> / 10<br>آخر اشتباه: '+g.last+'<br>'+(danger?'<b style="color:#ff3b30">⚠️ وصل 10 أرقام مختلفة - حوّله الآن لكلنا أمن 330330 - انت غير مسؤول، دورك التحويل فقط</b>':'باقي '+(10-g.count)+' أرقام مختلفة ويوصل 10')+'<br><button onclick="clearSuspicionNum(\''+g.num+'\')" style="margin-top:5px">تمت المراجعة - مسح</button></div>'}).join('')}
+function clearSuspicionNum(num){DB.suspicions=DB.suspicions.filter(r=>r.num!==num);saveAll();renderAll()}
+function notifyAdminForSuspicion(num){let g=getSuspicionStats().find(x=>x.num===num);let c=g?g.count:1;showToast('🚨 اشتباه جديد على '+num+' من '+c+' رقم مختلف');if('Notification' in window&&Notification.permission==='granted'){try{new Notification('درع - اشتباه جديد',{body:'تم رفع اشتباه على '+num+' من '+c+' رقم مختلف'})}catch(e){}}try{new Audio('https://actions.google.com/sounds/v1/alarms/beep_short.ogg').play()}catch(e){}}
+renderSubs();
+let ADMIN_PHONE = "0551156404";
+function isAdminUser(){
+  if(!cur) return false;
+  if(cur.role === 'admin' || cur.isAdmin === true) return true;
+  if(cur.phone === ADMIN_PHONE) return true;
+  if(cur.num === ADMIN_PHONE) return true;
+  if(cur.phone && ADMIN_PHONE && cur.phone.replace(/\s/g,'') === ADMIN_PHONE.replace(/\s/g,'')) return true;
+  return false;
+}
+function fixAdminAccount(){
+  if(!cur) return;
+  if(isAdminUser()){
+    cur.role = 'admin';
+    cur.isAdmin = true;
+    cur.plan = 'pro';
+    cur.subscribed = true;
+    cur.count = 0;
+    saveAll();
+  }
+}
+fixAdminAccount();
+let _oldLogin = typeof login !== 'undefined' ? login : null;
+function getSuspicionCountForUser(phone){ try{ var all=JSON.parse(localStorage.getItem('daraa_suspicion_counts')||'{}'); return all[phone]||0; }catch(e){ return 0; } }
+function incrementSuspicionCount(phone){ try{ var all=JSON.parse(localStorage.getItem('daraa_suspicion_counts')||'{}'); all[phone]=(all[phone]||0)+1; localStorage.setItem('daraa_suspicion_counts', JSON.stringify(all)); return all[phone]; }catch(e){ return 0; } }
+function notifyAdminSuspicionLimit(phone, num){ try{ var alerts=JSON.parse(localStorage.getItem('daraa_admin_alerts')||'[]'); alerts.push({type:'limit_exceeded', phone:phone, num:num, at:new Date().toISOString(), msg:'مستخدم '+phone+' حاول رفع اشتباه اكثر من مرتين - تم الرفض'}); localStorage.setItem('daraa_admin_alerts', JSON.stringify(alerts)); if(typeof showToast==='function') showToast('تنبيه للمشرف: محاولة تجاوز حد الاشتباه'); }catch(e){} }
+function canUserSubmitSuspicion(phone){ if(!phone) return true; var c=getSuspicionCountForUser(phone); if(c>=2){ notifyAdminSuspicionLimit(phone,''); return false; } return true; }
+function checkSuspicionLimitOrBlock(phone, num){ if(!canUserSubmitSuspicion(phone)){ try{ alert('تم رفض الاشتباه: لا يمكنك رفع اكثر من اشتباهين. تم ارسال تنبيه للمشرف.'); }catch(e){} return false; } incrementSuspicionCount(phone); return true; }
+function submitSuspicionForReview(data){ if(data && data.by && !canUserSubmitSuspicion(data.by)){ notifyAdminSuspicionLimit(data.by, data.num||''); return false; } if(data && data.by) incrementSuspicionCount(data.by); try{ var l=JSON.parse(localStorage.getItem('daraa_pending_suspicions')||'[]'); data.status='pending'; data.createdAt=new Date().toISOString(); l.push(data); localStorage.setItem('daraa_pending_suspicions', JSON.stringify(l)); return true; }catch(e){ return false; } }
+var SUSPICION_THRESHOLD = 10;
+function getSuspicionCountForNumber(num){ try{ var all=JSON.parse(localStorage.getItem('daraa_pending_suspicions')||'[]'); var seen={}; var c=0; all.forEach(function(x){ if(x.num===num && x.status!=='rejected' && !seen[x.by]){ seen[x.by]=1; c++; } }); if(typeof DB!=='undefined' && DB.suspicions){ DB.suspicions.forEach(function(x){ if(x.num===num && !seen[x.by]){ seen[x.by]=1; c++; } }); } return c; }catch(e){ return 0; } }
+function getTransferredNumbers(){ try{ return JSON.parse(localStorage.getItem('daraa_transferred')||'[]'); }catch(e){ return []; } }
+function isNumberTransferred(num){ return getTransferredNumbers().some(function(x){ return x.num===num; }); }
+function transferToAuthorities(num){ if(!num) return; var count=getSuspicionCountForNumber(num); var ok=confirm('هل تريد تحويل الرقم '+num+' للجهات المختصة لفحصه واقفاله؟\nعدد الاشتباهات المختلفة: '+count+'\nسيتم اغلاق الرقم في التطبيق بعد التحويل.'); if(!ok) return; var caseText='تطبيق درع - ملخص اشتباه للتحويل للجهات المختصة\nالرقم المشتبه فيه: '+num+'\nعدد الاشتباهات من ارقام مختلفة: '+count+'\nالتاريخ: '+new Date().toLocaleString('ar-SA')+'\nالملاحظة: تم رفع اشتباهات من مستخدمين مختلفين، نطلب الفحص والاقفال من الجهة المختصة. دور التطبيق توعوي فقط.'; try{ var list=getTransferredNumbers(); list.push({num:num, count:count, at:new Date().toISOString(), status:'transferred', caseText:caseText}); localStorage.setItem('daraa_transferred', JSON.stringify(list)); if(typeof DB!=='undefined' && DB.suspicions){ DB.suspicions=DB.suspicions.filter(function(r){ return r.num!==num; }); if(typeof saveAll==='function') saveAll(); } var pend=JSON.parse(localStorage.getItem('daraa_pending_suspicions')||'[]'); pend=pend.map(function(x){ if(x.num===num) x.status='transferred'; return x; }); localStorage.setItem('daraa_pending_suspicions', JSON.stringify(pend)); }catch(e){} try{ navigator.clipboard.writeText(caseText); }catch(e){} try{ alert('تم تحويل الرقم '+num+' للجهات المختصة.\nتم نسخ ملخص القضية - الصقه في موقع الجهة المختصة.\nالرقم الان مغلق في التطبيق ولن تظهر عليه اشتباهات جديدة.'); }catch(e){} if(typeof renderAll==='function') renderAll(); return caseText; }
+function showTransferButtonForNumber(num){ var count=getSuspicionCountForNumber(num); if(count>=SUSPICION_THRESHOLD && !isNumberTransferred(num)){ return '<div class="admin-review-badge"><b>وصل '+count+' اشتباهات مختلفة - جاهز للتحويل</b><br><button class="main" onclick="transferToAuthorities(\''+num+'\')" style="width:100%;margin-top:8px">تحويل للجهات المختصة لفحصه واقفاله</button></div>'; } if(isNumberTransferred(num)){ return '<div class="admin-review-badge">تم تحويل هذا الرقم للجهات المختصة ومغلق</div>'; } return '<div class="small">الاشتباهات على هذا الرقم: '+count+' / '+SUSPICION_THRESHOLD+' - عند الوصول للحد يظهر زر التحويل</div>'; }
+function applyUpdate(){ if(window.__swReg && window.__swReg.waiting){ window.__swReg.waiting.postMessage({type:'SKIP_WAITING'}); } window.location.reload(); }
+if('serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js').then(function(reg){ window.__swReg=reg; reg.addEventListener('updatefound', function(){ var nw=reg.installing; if(nw){ nw.addEventListener('statechange', function(){ if(nw.state==='installed' && navigator.serviceWorker.controller){ document.getElementById('updateBanner').style.display='block'; } }); } }); }).catch(function(){}); }); var refreshing=false; navigator.serviceWorker.addEventListener('controllerchange', function(){ if(!refreshing){ refreshing=true; window.location.reload(); } }); }
+</script>
+</body>
+</html>

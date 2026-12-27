@@ -1,0 +1,20 @@
+{
+  "name": "درع",
+  "short_name": "درع",
+  "description": "تطبيق درع - اشتباه الأرقام والتوعية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "https://i.postimg.cc/XqPWG6s9/e7331adf-5b04-5343-1dbd-62dad9ff78fc.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
